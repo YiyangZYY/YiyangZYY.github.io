@@ -1,0 +1,660 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #12181d);
+  --text: light-dark(#1b252d, #dde4e9);
+  --muted: light-dark(#566570, #9aa8b3);
+  --line: light-dark(#d9e0e5, #2c373f);
+  --accent: light-dark(#17506b, #84c1de);
+  --award: light-dark(#8c2f2b, #eba39c);
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  font:
+    400 1.0625rem/1.6 "Source Sans 3 Variable",
+    system-ui,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a,
+button {
+  transition:
+    color 0.2s,
+    opacity 0.2s,
+    text-decoration-color 0.2s;
+}
+a:active,
+button:active {
+  opacity: 0.6;
+  transition-duration: 0s;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 2rem;
+}
+
+/* Top bar */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+}
+.skip:focus {
+  top: 0.5rem;
+}
+.topbar {
+  background: var(--bg);
+}
+.topbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2.5rem;
+  padding-block: 1.1rem;
+}
+.logo {
+  font:
+    400 2.25rem/1.3 "Kaushan Script",
+    cursive;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.topbar nav a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+}
+.topbar nav a:hover {
+  color: var(--accent);
+}
+.topbar nav a[aria-current] {
+  color: var(--accent);
+}
+.topbar nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  view-transition-name: current-page;
+}
+
+/* From page to page: the top bar stays, its line slides along, and the content fades over */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.topbar {
+  view-transition-name: topbar;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root) {
+  animation: 0.12s ease-in both fade-out;
+}
+::view-transition-new(root) {
+  animation: 0.3s 0.09s cubic-bezier(0.2, 0, 0, 1) both rise-in;
+}
+
+/* Opening the site: the top bar, then the text; the dancers come together once they are loaded */
+@media (prefers-reduced-motion: no-preference) {
+  .entering .topbar {
+    animation: 0.6s ease-out both fade-in;
+  }
+  .entering main > :not(.opening),
+  .entering .profile {
+    animation: 0.7s 0.12s cubic-bezier(0.2, 0, 0, 1) both rise-in;
+  }
+  .entering main > h1 {
+    animation-delay: 0.05s;
+  }
+  .entering .opening ~ * {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+/* Layout */
+main {
+  padding-block: 3.5rem 6rem;
+}
+/* The columns of the home page: the title on the left, the content on the right */
+.single {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  column-gap: 3rem;
+  align-items: first baseline;
+}
+.single > * {
+  grid-column: 2;
+}
+.single p {
+  max-width: 34rem; /* about 80 characters, longer lines are hard to read */
+}
+.prose {
+  font-size: 1.1875rem;
+}
+.single > h1 {
+  grid-area: 1 / 1 / span 20;
+}
+.profile img {
+  border-radius: 6px;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+h1 {
+  font: 600 2.25rem/1.15 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.single h1 {
+  margin-bottom: 1.75rem;
+}
+.affiliation {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Home */
+.name {
+  font-weight: 600;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  margin-top: 0.7rem;
+}
+.links a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.prose p,
+.selected p,
+.news span {
+  text-wrap: pretty;
+}
+
+.credit {
+  max-width: 40rem;
+  margin-top: 5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.credit a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  color: inherit;
+}
+
+/* Opening: a person dances, a robot repeats it, and who I am beside them */
+.home {
+  padding-top: 0;
+}
+html {
+  scrollbar-gutter: stable; /* short pages without a scrollbar do not shift sideways */
+}
+html,
+body {
+  overflow-x: clip;
+}
+.opening {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* One block in the middle of the page: 20rem for the text, the rest for the dancers,
+     who need 1.16 times their height (see View.ts) */
+  --height: clamp(26rem, min(100svh - 8rem, (100vw - 24rem) / 1.16), 41rem);
+  --width: calc(20rem + 1.16 * var(--height));
+  height: var(--height);
+  width: var(--width);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.dancer {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  margin: 0;
+}
+.dancer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.dancer .controls {
+  opacity: 0;
+  transition: opacity 0.6s 0.8s;
+}
+.dancer.ready canvas,
+.dancer.ready .controls {
+  opacity: 1;
+}
+.dancer canvas:active {
+  cursor: grabbing;
+}
+.dancer .controls {
+  position: absolute;
+  bottom: 0;
+  right: max(2rem, calc(50vw - var(--width) / 2));
+  display: flex;
+  gap: 1.5rem;
+}
+.dancer button {
+  display: inline-grid;
+  padding: 0.4rem 0;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.dancer button span {
+  grid-area: 1 / 1;
+  text-align: right;
+  transition: opacity 0.25s;
+}
+.dancer button span[aria-hidden="true"] {
+  opacity: 0;
+}
+.dancer .readout {
+  position: absolute;
+  right: max(2rem, calc(50vw - var(--width) / 2));
+  bottom: 2.6rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.opening .profile {
+  position: relative;
+  max-width: 19rem;
+}
+.home > .opening + .row {
+  margin-top: 4.5rem;
+}
+.opening h1 {
+  margin-bottom: 0.6rem;
+  font-size: 2rem;
+}
+.opening .name {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.opening .affiliation {
+  width: fit-content;
+  background: var(--bg);
+  box-shadow: 0.75rem 0 var(--bg); /* keeps the dots of the floor off the text */
+}
+.opening .affiliation:not(.affiliation + .affiliation) {
+  margin-top: 0.5rem;
+}
+.opening .links {
+  margin-top: 0.9rem;
+}
+
+/* Below the animation the text is a narrower block of its own, in the middle of the page */
+.row,
+.home > .credit {
+  max-width: 53rem;
+  margin-inline: auto;
+}
+.row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.1rem 2.5rem;
+  align-items: first baseline;
+}
+.row h2 {
+  margin-bottom: 0;
+}
+.selected li + li {
+  margin-top: 1.6rem;
+}
+.selected a {
+  display: block;
+  font: 600 1.25rem/1.3 var(--serif);
+  color: var(--text);
+  text-decoration-color: var(--line);
+  text-wrap: balance;
+}
+.selected a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.selected p {
+  margin-top: 0.3rem;
+}
+
+/* Content */
+section + section {
+  margin-top: 3.75rem;
+}
+h2 {
+  font: 600 1.5rem/1.2 var(--serif);
+  text-wrap: balance;
+  margin-bottom: 1.1rem;
+}
+.title,
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.prose p + p {
+  margin-top: 1rem;
+}
+.muted,
+.authors,
+.venue,
+.entries p,
+.period,
+time {
+  color: var(--muted);
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+.news li + li {
+  margin-top: 0.7rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.filters button {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.4rem 0;
+  margin-bottom: -1px;
+  position: relative;
+  border-bottom: 2px solid transparent;
+}
+.filters button:hover {
+  color: var(--text);
+}
+.filters button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.filters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Another filter: only the line and the list take part, so everything else can be clicked meanwhile */
+.filtering,
+.filtering .topbar,
+.filtering .topbar nav a[aria-current]::after {
+  view-transition-name: none;
+}
+.filtering .filters button[aria-pressed="true"]::after {
+  view-transition-name: current-filter;
+}
+.filtering .pubs {
+  view-transition-name: publications;
+}
+.filtering::view-transition-group(publications) {
+  animation: none;
+}
+.filtering::view-transition-old(publications) {
+  animation: 0.12s ease-in both fade-out;
+}
+.filtering::view-transition-new(publications) {
+  animation: 0.3s 0.09s cubic-bezier(0.2, 0, 0, 1) both rise-in;
+}
+.filters span {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub + .pub {
+  margin-top: 1.5rem;
+}
+.pub .title {
+  color: var(--text);
+}
+.authors,
+.venue {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.authors {
+  margin-top: 0.2rem;
+}
+.authors span {
+  white-space: nowrap; /* a name stays on one line */
+}
+.authors strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.venue .award,
+.venue .pub-links,
+.pub-links a + a {
+  margin-left: 0.9rem;
+}
+.award {
+  color: var(--award);
+  font-weight: 600;
+}
+
+article + article {
+  margin-top: 2rem;
+}
+article h2 {
+  font: 600 1.25rem/1.3 var(--serif);
+  margin-bottom: 0.15rem;
+}
+article + section {
+  margin-top: 3.75rem;
+}
+article p:nth-of-type(2) {
+  margin-top: 0.3rem;
+}
+.inline-links {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 0.3rem;
+}
+
+.entries li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.entries li + li {
+  margin-top: 0.75rem;
+}
+.entries p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.period {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for a third column: role, venue and years stand beside the text */
+@media (min-width: 72rem) {
+  article,
+  .pub,
+  .entries li {
+    display: grid;
+    grid-template-columns: 34rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 3rem;
+    align-items: first baseline;
+  }
+  article > *,
+  .pub > * {
+    grid-column: 1;
+  }
+  article > .muted,
+  .pub > .venue {
+    grid-area: 1 / 2 / span 2;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .venue .award,
+  .venue .pub-links {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 56rem) {
+  .wrap {
+    padding-inline: 1.25rem;
+  }
+  .topbar .wrap {
+    padding-block: 0.8rem 0.6rem;
+  }
+  .topbar nav {
+    gap: 0 1.25rem;
+  }
+  .topbar nav a {
+    padding-block: 0.55rem;
+  }
+  .topbar nav a[aria-current]::after,
+  .filtering .filters button[aria-pressed="true"]::after {
+    view-transition-name: none; /* the menu can have two rows, and the line would cross the words */
+  }
+  main {
+    padding-block: 2.25rem 4rem;
+  }
+  .opening {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    width: auto;
+    padding-top: 1.5rem;
+  }
+  .opening .profile {
+    order: -1;
+    max-width: none;
+  }
+  .dancer {
+    position: relative;
+    inset: auto;
+    margin-inline: calc(50% - 50vw);
+    height: 30rem;
+  }
+  .dancer .controls,
+  .dancer .readout {
+    right: auto;
+    left: 2rem;
+  }
+  .links a {
+    padding-block: 0.6rem;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .single {
+    display: block;
+  }
+  .entries li {
+    gap: 1rem;
+  }
+}
+@media (max-width: 40rem) {
+  .dancer .controls,
+  .dancer .readout {
+    left: 1.25rem;
+  }
+}
+
+@media print {
+  .topbar,
+  .filters {
+    display: none;
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Template of every page: vite.config.ts fills in the {{ }} from src/data/pages.ts -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <!-- Waits for the script to draw the page, so a page change never fades to a blank one -->
+    <script type="module" blocking="render" src="/src/main.tsx"></script>
+    <!-- Prepares a page while the pointer rests on its link -->
+    <script type="speculationrules">
+      { "prerender": [{ "where": { "href_matches": "./*" }, "eagerness": "moderate" }] }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-page="{{id}}"></div>
+    <noscript
+      >Yiyang Zhu, Ph.D. student at Nanyang Technological University. This page needs JavaScript to display.</noscript
+    >
+  </body>
+</html>
