@@ -23,6 +23,11 @@ export const profile = {
 export const news: { date: string; title: string; text: string; url?: string }[] = [
   {
     date: "Dec 2026",
+    title: "Our team (Team OpenMaxwell)",
+    text: "ranked 2nd globally in the IEEE ICASSP 2027 Signal Processing Grand Challenge (Lunar Radio Map Prediction). Congrats to all team members!"
+  },
+  {
+    date: "Dec 2026",
     title: "sionna-rs",
     text: "v0.1.0 is released: an open-source rewrite of NVIDIA Sionna in Rust and CUDA, made to be faster and stay differentiable.",
     url: "https://github.com/YiyangZYY/sionna-rs"
