@@ -17,6 +17,13 @@ export interface Post {
   html: string;
 }
 
+/**
+ * Base URL of the Cloudflare Worker for post likes (see `workers/likes/README.md`).
+ * Example: "https://homepage-likes.<your-subdomain>.workers.dev"
+ * Leave empty to hide the button in production (local dev still shows a preview).
+ */
+export const likesApiUrl = "https://homepage-likes.yeeyoung.workers.dev";
+
 /** All published posts (plus drafts during `npm run dev`), newest first. */
 export const posts: readonly Post[] = loadedPosts;
 

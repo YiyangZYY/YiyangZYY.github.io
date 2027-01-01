@@ -587,6 +587,9 @@ article p:nth-of-type(2) {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
+.blog-list p {
+  text-wrap: pretty;
+}
 .blog-list > * + * {
   margin-top: 1.75rem;
 }
@@ -641,11 +644,12 @@ article p:nth-of-type(2) {
 .post-header h1 {
   margin-bottom: 0.75rem;
 }
-.post-summary {
+.post-header .post-summary {
   max-width: 42rem;
   font-size: 1.125rem;
   color: var(--muted);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 .series-box {
   max-width: 42rem;
@@ -673,6 +677,7 @@ article p:nth-of-type(2) {
 }
 .post-body p {
   max-width: none;
+  text-wrap: pretty;
 }
 .post-body > * + * {
   margin-top: 1.15rem;
@@ -764,6 +769,46 @@ article p:nth-of-type(2) {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.25rem;
+}
+.post-like {
+  max-width: 42rem;
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.like-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.like-button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--muted);
+}
+.like-button[aria-pressed="true"] {
+  color: var(--award);
+  border-color: color-mix(in srgb, var(--award) 40%, var(--line));
+  cursor: default;
+}
+.like-button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.like-count {
+  font-variant-numeric: tabular-nums;
 }
 .post-pager {
   max-width: 42rem;

@@ -1,0 +1,7 @@
+name = "homepage-likes"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "LIKES"
+id = "c86dbc086c744af29633224b630fd117"

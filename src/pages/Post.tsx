@@ -1,4 +1,5 @@
 import "katex/dist/katex.min.css";
+import { LikeButton } from "@/components/LikeButton";
 import { findPost, type Post, seriesOf } from "@/data/posts";
 
 function SeriesNav({ post, items }: { post: Post; items: Post[] }) {
@@ -89,6 +90,8 @@ export function PostPage({ slug }: { slug: string }) {
       <SeriesNav post={post} items={seriesItems} />
 
       <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+      <LikeButton slug={post.slug} />
 
       <SeriesPager prev={prev} next={next} />
     </main>
