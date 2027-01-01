@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { Blog } from "@/pages/Blog";
 import { Credits } from "@/pages/Credits";
 import { Home } from "@/pages/Home";
+import { PostPage } from "@/pages/Post";
 import { Projects } from "@/pages/Projects";
 import { Publications } from "@/pages/Publications";
 import { Research } from "@/pages/Research";
@@ -19,14 +20,17 @@ const components: Record<PageId, ComponentType> = {
   credits: Credits
 };
 
-function hrefOf(page: Page): string {
-  return page.id === "home" ? "./" : `./${fileOf(page)}`;
+function hrefOf(page: Page, rootPrefix: string): string {
+  return page.id === "home" ? rootPrefix : `${rootPrefix}${fileOf(page)}`;
 }
 
 /** @param pageId the page to show, which the .html file names in data-page */
-export function App({ pageId }: { pageId?: string }) {
-  const current = pages.find(page => page.id === pageId) ?? pages[0];
+export function App({ pageId, postSlug }: { pageId?: string; postSlug?: string }) {
+  const isPost = pageId === "post" && Boolean(postSlug);
+  const rootPrefix = isPost ? "../" : "./";
+  const current = pages.find(page => page.id === (isPost ? "blog" : pageId)) ?? pages[0];
   const Content = components[current.id];
+
   return (
     <>
       <a className="skip" href="#content">
@@ -34,14 +38,14 @@ export function App({ pageId }: { pageId?: string }) {
       </a>
       <header className="topbar">
         <div className="wrap">
-          <a className="logo" href="./">
+          <a className="logo" href={rootPrefix}>
             {profile.name}
           </a>
           <nav aria-label="Main">
             {pages
               .filter(page => page.label)
               .map(page => (
-                <a key={page.id} href={hrefOf(page)} aria-current={page === current ? "page" : undefined}>
+                <a key={page.id} href={hrefOf(page, rootPrefix)} aria-current={page === current ? "page" : undefined}>
                   {page.label}
                 </a>
               ))}
@@ -49,7 +53,7 @@ export function App({ pageId }: { pageId?: string }) {
         </div>
       </header>
       <div id="content" tabIndex={-1}>
-        <Content />
+        {isPost && postSlug ? <PostPage slug={postSlug} /> : <Content />}
       </div>
     </>
   );

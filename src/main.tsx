@@ -19,7 +19,7 @@ addEventListener("pagereveal", event => {
 flushSync(() =>
   createRoot(root).render(
     <StrictMode>
-      <App pageId={root.dataset.page} />
+      <App pageId={root.dataset.page} postSlug={root.dataset.post} />
     </StrictMode>
   )
 );
